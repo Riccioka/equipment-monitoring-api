@@ -1,0 +1,20 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pytest
+        name: Run tests
+        entry: python -m pytest -v
+        language: system
+        pass_filenames: false
+
+      - id: ruff
+        name: Check code with Ruff
+        entry: ruff check app tests
+        language: system
+        pass_filenames: false
+
+      - id: black
+        name: Check formatting with Black
+        entry: black --check app tests
+        language: system
+        pass_filenames: false
