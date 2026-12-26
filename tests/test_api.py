@@ -1,4 +1,4 @@
-# Тест добавления оборудования
+# тест добавления оборудования
 def test_create_equipment(client):
     response = client.post(
         "/equipment/",
@@ -13,7 +13,7 @@ def test_create_equipment(client):
     assert response.json()["name"] == "Тестовый двигатель"
 
 
-# Тест добавления датчика
+# тест добавления датчика
 def test_create_sensor(client):
     equipment = client.post(
         "/equipment/",
@@ -38,7 +38,7 @@ def test_create_sensor(client):
     assert response.json()["name"] == "Датчик температуры"
 
 
-# Тест создания измерения в допустимом диапазоне
+# тест создания измерения в допустимом диапазоне
 def test_normal_measurement(client):
     equipment = client.post(
         "/equipment/",
@@ -68,7 +68,7 @@ def test_normal_measurement(client):
     assert response.json()["value"] == 65
 
 
-# Тест создания предупреждения при превышении нормы
+# тест создания предупреждения при превышении нормы
 def test_warning_measurement(client):
     equipment = client.post(
         "/equipment/",
@@ -98,7 +98,7 @@ def test_warning_measurement(client):
     assert "Превышено" in response.json()["message"]
 
 
-# Тест сохранения предупреждения в базе данных
+# тест сохранения предупреждения в базе данных
 def test_alert_creation(client):
     equipment = client.post(
         "/equipment/",
@@ -130,7 +130,7 @@ def test_alert_creation(client):
     assert response.json()[0]["sensor_id"] == sensor_id
 
 
-# Тест обращения к несуществующему датчику
+# тест обращения к несуществующему датчику
 def test_measurement_for_missing_sensor(client):
     response = client.post("/measurements", json={"sensor_id": 999, "value": 50})
 

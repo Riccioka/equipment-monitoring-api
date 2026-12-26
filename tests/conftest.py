@@ -7,7 +7,7 @@ from sqlalchemy.pool import StaticPool
 from app.database import Base, get_db
 from app.main import app
 
-# Создаём отдельную базу данных для тестов
+# отдельная база данных для тестов
 TEST_DATABASE_URL = "sqlite://"
 
 test_engine = create_engine(
@@ -17,7 +17,7 @@ test_engine = create_engine(
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
 
-# Подменяем подключение к основной базе данных
+# подключение к основной базе данных
 def override_get_db():
     db = TestingSessionLocal()
     try:
@@ -28,7 +28,7 @@ def override_get_db():
 
 @pytest.fixture
 def client():
-    # Создаём таблицы перед тестированием
+    # таблицы перед тестированием
     Base.metadata.create_all(bind=test_engine)
 
     app.dependency_overrides[get_db] = override_get_db
@@ -36,6 +36,6 @@ def client():
     with TestClient(app) as test_client:
         yield test_client
 
-    # Очищаем тестовую базу после теста
+    # очищение тестовой базы после теста
     app.dependency_overrides.clear()
     Base.metadata.drop_all(bind=test_engine)

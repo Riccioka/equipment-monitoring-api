@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: equipment-monitoring-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/equipment.db
+    volumes:
+      - equipment_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  equipment_data:
